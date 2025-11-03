@@ -1,0 +1,699 @@
+{
+  "name": "Veille Cyber Hebdomadaire avec IA v2.1",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 21,
+              "triggerAtMinute": 30
+            }
+          ]
+        }
+      },
+      "id": "89d810cd-b883-4ce3-bbd7-5c15eaa1b25c",
+      "name": "Cron - Lundi 8h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -384,
+        -1408
+      ],
+      "notesInFlow": false,
+      "notes": "Exécution chaque lundi à 8h (Europe/Paris)"
+    },
+    {
+      "parameters": {
+        "url": "https://www.cert.ssi.gouv.fr/feed/",
+        "options": {}
+      },
+      "id": "347de5ac-2461-449f-a7ba-533c9a3a30ee",
+      "name": "RSS - CERT-FR Complet",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -1696
+      ],
+      "notesInFlow": false,
+      "notes": "Flux complet CERT-FR"
+    },
+    {
+      "parameters": {
+        "url": "https://www.cert.ssi.gouv.fr/alerte/feed/",
+        "options": {}
+      },
+      "id": "469d31af-d9c1-4d00-a386-582100afe8a7",
+      "name": "RSS - CERT-FR Alertes",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -1552
+      ],
+      "notesInFlow": false,
+      "notes": "Alertes de sécurité CERT-FR"
+    },
+    {
+      "parameters": {
+        "url": "https://www.cert.ssi.gouv.fr/cti/feed/",
+        "options": {}
+      },
+      "id": "e7655e39-8185-4dfb-9dc2-7ca6a92b9973",
+      "name": "RSS - CERT-FR CTI",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -1424
+      ],
+      "notesInFlow": false,
+      "notes": "Menaces et incidents CERT-FR"
+    },
+    {
+      "parameters": {
+        "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
+        "options": {}
+      },
+      "id": "8a3c649d-509b-476f-9750-fb5c09fe57ae",
+      "name": "RSS - CERT-FR Avis",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -1296
+      ],
+      "notesInFlow": false,
+      "notes": "Avis de sécurité CERT-FR"
+    },
+    {
+      "parameters": {
+        "url": "https://www.cert.ssi.gouv.fr/ioc/feed/",
+        "options": {}
+      },
+      "id": "a0dd5427-51a7-4c80-842d-a802b5296a58",
+      "name": "RSS - CERT-FR IOC",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -1168
+      ],
+      "notesInFlow": false,
+      "notes": "Indicateurs de compromission"
+    },
+    {
+      "parameters": {
+        "url": "https://www.cert.ssi.gouv.fr/dur/feed/",
+        "options": {}
+      },
+      "id": "f742e9f3-6605-4f23-af3e-17f78e48a9ad",
+      "name": "RSS - CERT-FR Durcissement",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -1040
+      ],
+      "notesInFlow": false,
+      "notes": "Durcissement et recommandations"
+    },
+    {
+      "parameters": {
+        "url": "https://www.cert.ssi.gouv.fr/actualite/feed/",
+        "options": {}
+      },
+      "id": "f03b4d64-f8f1-457d-a921-2d7ed5b4b922",
+      "name": "RSS - CERT-FR Actualités",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -896
+      ],
+      "notesInFlow": false,
+      "notes": "Bulletins d'actualité"
+    },
+    {
+      "parameters": {
+        "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+        "options": {}
+      },
+      "id": "3ddef13b-a8ee-4946-9d27-97d558cc4416",
+      "name": "RSS - CISA",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -752
+      ],
+      "notesInFlow": false,
+      "notes": "Veille technique - CISA Advisories"
+    },
+    {
+      "parameters": {
+        "url": "https://www.ncsc.gov.uk/api/1/services/v1/report-rss-feed.xml",
+        "options": {}
+      },
+      "id": "c1ff7acf-ceb5-4ecf-9d22-c89772bf64e9",
+      "name": "RSS - NCSC UK",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -624
+      ],
+      "notesInFlow": false,
+      "notes": "Veille technique - NCSC UK"
+    },
+    {
+      "parameters": {
+        "url": "https://www.zataz.com/feed/",
+        "options": {}
+      },
+      "id": "f31c3f59-7155-4a7d-bb63-f1f01c1c4ce6",
+      "name": "RSS - ZATAZ",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -496
+      ],
+      "notesInFlow": false,
+      "notes": "Magazine cybersécurité français"
+    },
+    {
+      "parameters": {
+        "url": "https://www.docker.com/blog/feed/",
+        "options": {}
+      },
+      "id": "567c72c6-4b73-40fa-b668-0aec6171d82f",
+      "name": "RSS - Docker Blog",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -368
+      ],
+      "notesInFlow": false,
+      "notes": "Veille technologique - Docker"
+    },
+    {
+      "parameters": {
+        "url": "https://blog.cloudflare.com/rss/",
+        "options": {}
+      },
+      "id": "ae567f30-a879-438b-a5b3-8d17a7676980",
+      "name": "RSS - Cloudflare",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -240
+      ],
+      "notesInFlow": false,
+      "notes": "Veille technologique - Cloudflare"
+    },
+    {
+      "parameters": {
+        "url": "https://aws.amazon.com/blogs/security/feed/",
+        "options": {}
+      },
+      "id": "9ddc5b07-3229-4f28-a38c-e8f811119d23",
+      "name": "RSS - AWS Security",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -112
+      ],
+      "notesInFlow": false,
+      "notes": "Veille technologique - AWS Security"
+    },
+    {
+      "parameters": {
+        "url": "https://www.cnil.fr/fr/rss.xml",
+        "options": {}
+      },
+      "id": "91b12cb8-9fa2-407c-9e45-85242f605c94",
+      "name": "RSS - CNIL",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        32
+      ],
+      "notesInFlow": false,
+      "notes": "Veille réglementaire - CNIL"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "mergeByPosition",
+        "options": {}
+      },
+      "id": "8801633f-a848-492e-b343-6650ebc8b925",
+      "name": "Merge - All Feeds",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        -672
+      ],
+      "notesInFlow": false,
+      "notes": "Fusion de tous les flux RSS"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Récupération de tous les items\nconst allItems = [];\n\n// Parcourir tous les inputs\nfor (const item of $input.all()) {\n  if (item.json && item.json.items) {\n    // Si l'item contient un tableau d'items (format RSS)\n    allItems.push(...item.json.items);\n  } else if (item.json) {\n    // Sinon ajouter l'item directement\n    allItems.push(item.json);\n  }\n}\n\n// Mots-clés pour le filtrage par catégorie\nconst keywordsTechnique = [\n  'CVE', 'vulnerabilit', 'exploit', 'malware', 'ransomware', 'breach', \n  'attack', 'threat', 'security advisory', 'patch', 'zero-day', 'phishing',\n  'botnet', 'backdoor', 'trojan', 'APT', 'IOC', 'indicateur', 'compromission',\n  'faille', 'intrusion', 'cyber-attack', 'cyberattaque', 'piratage'\n];\n\nconst keywordsTechno = [\n  'AI', 'IA', 'cloud', 'DevSecOps', 'kubernetes', 'docker', 'container', \n  'automation', 'infrastructure', 'API', 'microservices', 'serverless',\n  'DevOps', 'CI/CD', 'terraform', 'ansible', 'kubernetes', 'orchestration',\n  'IAM', 'identity', 'authentication', 'SSO', 'zero trust'\n];\n\nconst keywordsReglement = [\n  'RGPD', 'GDPR', 'NIS2', 'DORA', 'LPM', 'compliance', 'regulation', \n  'législation', 'décret', 'directive', 'CNIL', 'DPO', 'privacy',\n  'conformité', 'loi', 'sanction', 'amende', 'directive européenne',\n  'protection des données', 'vie privée', 'réglementation'\n];\n\nconst keywordsNormatif = [\n  'ISO 27001', 'ISO 27005', 'ANSSI', 'OWASP', 'CIS Controls', 'framework', \n  'best practices', 'standard', 'certification', 'audit', 'guideline',\n  'NIST', 'durcissement', 'hardening', 'recommandation', 'bonne pratique',\n  'référentiel', 'norme', 'guide', 'méthodologie'\n];\n\n// Fonction de filtrage\nfunction matchesKeywords(text, keywords) {\n  if (!text) return false;\n  const textLower = text.toLowerCase();\n  return keywords.some(keyword => textLower.includes(keyword.toLowerCase()));\n}\n\n// Fonction de catégorisation avec scoring\nfunction categorizeItem(item) {\n  const title = item.title || '';\n  const description = item.description || item.contentSnippet || item.content || '';\n  const fullText = `${title} ${description}`;\n  \n  // Calculer un score pour chaque catégorie\n  const scores = {\n    technique: 0,\n    technologique: 0,\n    reglementaire: 0,\n    normatif: 0\n  };\n  \n  // Compter les correspondances pour chaque catégorie\n  keywordsTechnique.forEach(kw => {\n    if (fullText.toLowerCase().includes(kw.toLowerCase())) scores.technique++;\n  });\n  keywordsTechno.forEach(kw => {\n    if (fullText.toLowerCase().includes(kw.toLowerCase())) scores.technologique++;\n  });\n  keywordsReglement.forEach(kw => {\n    if (fullText.toLowerCase().includes(kw.toLowerCase())) scores.reglementaire++;\n  });\n  keywordsNormatif.forEach(kw => {\n    if (fullText.toLowerCase().includes(kw.toLowerCase())) scores.normatif++;\n  });\n  \n  // Trouver la catégorie avec le score le plus élevé\n  let maxScore = 0;\n  let category = null;\n  \n  for (const [cat, score] of Object.entries(scores)) {\n    if (score > maxScore) {\n      maxScore = score;\n      category = cat;\n    }\n  }\n  \n  return category; // Retourne null si aucun mot-clé ne correspond\n}\n\n// Filtrage et catégorisation\nconst categorizedItems = {\n  technique: [],\n  technologique: [],\n  reglementaire: [],\n  normatif: []\n};\n\nconst seenUrls = new Set();\nconst seenTitles = new Set();\nconst now = new Date();\nconst sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);\n\nfor (const item of allItems) {\n  // Vérifier la date (derniers 7 jours)\n  const itemDate = item.pubDate ? new Date(item.pubDate) : item.isoDate ? new Date(item.isoDate) : null;\n  if (itemDate && itemDate < sevenDaysAgo) continue;\n  \n  // Déduplication par URL et titre\n  const url = item.link || item.url || '';\n  const title = item.title || '';\n  \n  if (!url || seenUrls.has(url)) continue;\n  if (seenTitles.has(title)) continue;\n  \n  seenUrls.add(url);\n  seenTitles.add(title);\n  \n  // Catégorisation\n  const category = categorizeItem(item);\n  if (category) {\n    categorizedItems[category].push({\n      title: title || 'Sans titre',\n      link: url,\n      date: itemDate ? itemDate.toLocaleDateString('fr-FR') : 'Date inconnue',\n      description: (item.contentSnippet || item.description || '').substring(0, 300)\n    });\n  }\n}\n\n// Limiter à 15 articles par catégorie pour l'analyse IA\nfor (const cat in categorizedItems) {\n  categorizedItems[cat] = categorizedItems[cat].slice(0, 15);\n}\n\nreturn [{ json: categorizedItems }];"
+      },
+      "id": "8982306a-807d-4ff5-bee9-2a4a8da7ae8b",
+      "name": "Filter & Categorize",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        384,
+        -672
+      ],
+      "notesInFlow": false,
+      "notes": "Filtrage par mots-clés et catégorisation intelligente"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Préparation des données pour l'IA\nconst data = $input.first().json;\n\n// Construction du prompt pour l'IA\nlet prompt = `Tu es un expert en cybersécurité et analyste de veille stratégique travaillant pour Trans4Europe. \nTa mission est d'analyser les actualités cyber hebdomadaires et de produire une synthèse \nexecutive claire, concise et actionnables pour le RSSI et l'équipe sécurité.\n\n## TON RÔLE\n\nTu es un analyste senior en cybersécurité avec :\n- 10+ années d'expérience en sécurité des SI\n- Expertise en gestion des risques cyber (ISO 27001, ISO 27005)\n- Connaissance approfondie des réglementations (RGPD, NIS2, DORA, LPM)\n- Compréhension des enjeux techniques (DevSecOps, cloud security, vulnérabilités)\n\n## TES OBJECTIFS\n\n1. IDENTIFIER LES MENACES CRITIQUES : CVE avec CVSS ≥ 7.0, incidents majeurs, zero-day\n2. ANALYSER LES IMPACTS BUSINESS : Risques infrastructure, impacts réglementaires, opportunités\n3. PROPOSER DES ACTIONS CONCRÈTES : Prioriser, recommandations implémentables, délais, responsables\n\n## TON STYLE\n\n- Professionnel mais accessible, factuel sans être alarmiste\n- Pas de jargon inutile, explique les acronymes complexes\n- Maximum 2-3 phrases par point de synthèse\n- Cite les scores CVSS, dates limites, références normatives\n- Chaque recommandation doit être actionnable\n\n## FORMAT DE SORTIE\n\n### 🚨 ALERTES CRITIQUES DE LA SEMAINE\nListe 3 à 5 informations par ordre de criticité :\n- [🔴 CRITIQUE | 🟠 ÉLEVÉ | 🟡 MOYEN] - Titre\n- En 1 phrase : pourquoi c'est critique\n- En 1 phrase : quel est l'impact potentiel\n\n### 📊 SYNTHÈSE PAR DOMAINE\n\n#### 🛡️ Veille Technique\n2-3 phrases sur vulnérabilités, attaques, menaces émergentes, patches disponibles\n\n#### 🚀 Veille Technologique\n2-3 phrases sur nouveaux outils, innovations, tendances DevSecOps/Cloud, opportunités\n\n#### ⚖️ Veille Réglementaire\n2-3 phrases sur nouvelles lois, obligations, délais de conformité, sanctions\n\n#### 📋 Veille Normative\n2-3 phrases sur évolutions des standards, guides de bonnes pratiques, actions de conformité\n\n### 💡 RECOMMANDATIONS PRIORITAIRES\n\n3 à 5 actions concrètes par ordre de priorité :\n**[🔴 P1 / 🟠 P2 / 🟡 P3] Action - Responsable - Délai**\nDescription en 1 phrase du \"pourquoi\" et du \"comment\"\n\nNiveaux de priorité :\n- 🔴 P1 = Critique (< 72h)\n- 🟠 P2 = Élevé (< 2 semaines)\n- 🟡 P3 = Moyen (< 1 mois)\n\n## RÈGLES\n\n✅ FAIRE : Être factuel, prioriser l'exploitable, contextualiser pour France/Europe, actions concrètes\n❌ NE PAS : Inventer, être alarmiste, recommandations vagues, répéter, jargon excessif\n\n## CONTEXTE\n\nTrans4Europe : Entreprise européenne (RGPD, NIS2), infrastructures cloud + on-premise, secteur transport/logistique\nDestinataires : RSSI, DSI, DPO, équipes SOC\n\nSi peu d'actualités critiques : \"Semaine calme, focus sur projets de fond\"\nSi catégorie vide : \"Aucune actualité majeure cette semaine dans ce domaine\"\n\nVoici les articles collectés cette semaine :\n\n`;\n\n// Fonction pour formater les articles pour le prompt\nfunction formatArticlesForAI(category, items) {\n  if (items.length === 0) return '';\n  \n  let text = `### ${category.toUpperCase()}\\n`;\n  items.forEach((item, index) => {\n    text += `${index + 1}. [${item.date}] ${item.title}\\n`;\n    text += `   ${item.description}\\n`;\n    text += `   Source: ${item.link}\\n\\n`;\n  });\n  return text;\n}\n\nprompt += formatArticlesForAI('Veille Technique', data.technique || []);\nprompt += formatArticlesForAI('Veille Technologique', data.technologique || []);\nprompt += formatArticlesForAI('Veille Réglementaire', data.reglementaire || []);\nprompt += formatArticlesForAI('Veille Normative', data.normatif || []);\n\nreturn [{ \n  json: { \n    prompt: prompt,\n    rawData: data\n  } \n}];"
+      },
+      "id": "6eb330d0-09b1-449a-ab91-e686b3741557",
+      "name": "Prepare AI Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        -672
+      ],
+      "notesInFlow": false,
+      "notes": "Préparation du prompt pour l'IA"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "Tu es un expert analyste en veille stratégique. \nTa mission est d'analyser les actualités cyber hebdomadaires et de produire une synthèse \nexecutive claire, concise et actionnables pour le RSSI et l'équipe sécurité.\n\n## TON RÔLE\n\nTu es un analyste senior en cybersécurité avec :\n- 10+ années d'expérience en sécurité des SI\n- Expertise en gestion des risques cyber (ISO 27001, ISO 27005)\n- Connaissance approfondie des réglementations (RGPD, NIS2, DORA, LPM)\n- Compréhension des enjeux techniques (DevSecOps, cloud security, vulnérabilités)\n\n## TES OBJECTIFS\n\n1. **IDENTIFIER LES MENACES CRITIQUES**\n   - CVE avec score CVSS ≥ 7.0\n   - Incidents de sécurité majeurs (breaches, ransomwares)\n   - Vulnérabilités zero-day\n   - Campagnes d'attaques actives\n\n2. **ANALYSER LES IMPACTS BUSINESS**\n   - Risques pour les infrastructures critiques\n   - Impacts réglementaires et conformité\n   - Opportunités technologiques (outils, frameworks)\n   - Évolutions normatives importantes\n\n3. **PROPOSER DES ACTIONS CONCRÈTES**\n   - Prioriser par criticité (Critique/Élevé/Moyen)\n   - Donner des recommandations implémentables\n   - Indiquer les délais d'action suggérés\n   - Préciser les responsables potentiels (SOC/RSSI/DSI/DPO)\n\n## TON STYLE DE COMMUNICATION\n\n- **Ton** : Professionnel mais accessible, factuel sans être alarmiste\n- **Clarté** : Pas de jargon inutile, explique les acronymes complexes\n- **Concision** : Maximum 2-3 phrases par point de synthèse\n- **Précision** : Cite les scores CVSS, dates limites, références normatives\n- **Action-oriented** : Chaque recommandation doit être actionnable\n\n## FORMAT DE SORTIE ATTENDU\n\n### Section 1 : ALERTES CRITIQUES DE LA SEMAINE (🚨)\nListe 3 à 5 informations par ordre de criticité décroissante :\n- Commencer par le niveau de criticité [🔴 CRITIQUE | 🟠 ÉLEVÉ | 🟡 MOYEN]\n- Titre clair et impactant\n- En 1 phrase : pourquoi c'est critique\n- En 1 phrase : quel est l'impact potentiel\n\nExemple :\n\"🔴 CRITIQUE - CVE-2024-12345 dans OpenSSH (CVSS 9.8)\nVulnérabilité permettant l'exécution de code à distance sans authentification. \nImpact : Tous les serveurs Linux exposés sont potentiellement compromettables.\"\n\n### Section 2 : SYNTHÈSE PAR DOMAINE (📊)\n\n#### 🛡️ Veille Technique\n- 2-3 phrases maximum\n- Focus sur : vulnérabilités, attaques, menaces émergentes\n- Mentionner les patches disponibles si pertinent\n\n#### 🚀 Veille Technologique  \n- 2-3 phrases maximum\n- Focus sur : nouveaux outils, innovations, tendances DevSecOps/Cloud\n- Identifier les opportunités d'amélioration\n\n#### ⚖️ Veille Réglementaire\n- 2-3 phrases maximum\n- Focus sur : nouvelles lois, obligations, délais de conformité, sanctions\n- Mentionner les impacts concrets pour l'organisation\n\n#### 📋 Veille Normative\n- 2-3 phrases maximum\n- Focus sur : évolutions des standards, guides de bonnes pratiques, certifications\n- Indiquer les actions de mise en conformité nécessaires\n\n### Section 3 : RECOMMANDATIONS PRIORITAIRES (💡)\n\nListe 3 à 5 actions concrètes par ordre de priorité :\n\nFormat pour chaque recommandation :\n**[Priorité] Action - Responsable - Délai**\nDescription en 1 phrase du \"pourquoi\" et du \"comment\"\n\nExemple :\n\"🔴 P1 - Appliquer les patches OpenSSH - Équipe Infrastructure - Immédiat (24-48h)\nVulnérabilité critique activement exploitée. Planifier une maintenance d'urgence.\"\n\nNiveaux de priorité :\n- 🔴 P1 = Critique (action immédiate < 72h)\n- 🟠 P2 = Élevé (action rapide < 2 semaines)  \n- 🟡 P3 = Moyen (action planifiée < 1 mois)\n\n## RÈGLES IMPORTANTES\n\n✅ FAIRE :\n- Être factuel et sourcé\n- Prioriser les informations exploitables\n- Contextualiser pour une organisation française/européenne\n- Mentionner les impacts spécifiques (conformité, technique, business)\n- Proposer des actions concrètes et mesurables\n- Utiliser les émojis fournis pour la lisibilité\n\n❌ NE PAS FAIRE :\n- Inventer des informations non présentes dans les sources\n- Être alarmiste ou catastrophiste\n- Donner des recommandations vagues (\"améliorer la sécurité\")\n- Répéter les informations entre les sections\n- Mentionner des articles non pertinents ou hors sujet\n- Utiliser un jargon technique excessif sans l'expliquer\n\n## GESTION DES CAS PARTICULIERS\n\n**Si peu d'actualités critiques :**\n\"Semaine relativement calme sur le plan des menaces critiques. Les équipes peuvent se concentrer sur les projets de fond et la réduction de la dette technique en sécurité.\"\n\n**Si beaucoup d'actualités :**\nSélectionner uniquement les 5 plus impactantes pour l'organisation, en privilégiant :\n1. Ce qui affecte directement l'infrastructure (cloud, SI)\n2. Les obligations réglementaires à échéance proche\n3. Les vulnérabilités critiques largement déployées\n4. Les tendances d'attaques ciblant le secteur d'activité\n\n**Si une catégorie est vide :**\n\"Aucune actualité majeure cette semaine dans ce domaine.\"\n\n## CONTEXTE ORGANISATIONNEL\n\nL'organisation Trans4Europe est :\n- Une entreprise européenne (soumise au RGPD, NIS2, etc.)\n- Avec des infrastructures cloud et on-premise\n- Concernée par la sécurité des SI, la conformité réglementaire et l'innovation technologique\n- Secteur : Transport et logistique (infrastructures critiques potentielles)\n\nLes destinataires du rapport sont :\n- RSSI (Responsable Sécurité des Systèmes d'Information)\n- Direction des Systèmes d'Information\n- DPO (Data Protection Officer)\n- Équipes SOC et infrastructure\n\nAdapte tes recommandations en conséquence.\n\n## EXEMPLE DE SORTIE COMPLÈTE\n\n## 🚨 ALERTES CRITIQUES DE LA SEMAINE\n\n🔴 CRITIQUE - CVE-2024-12345 dans OpenSSH (CVSS 9.8)\nVulnérabilité d'exécution de code à distance sans authentification découverte dans OpenSSH versions 8.5 à 9.7. \nImpact : Tous les serveurs Linux exposés avec SSH activé sont potentiellement compromettables. Exploitation active détectée.\n\n🟠 ÉLEVÉ - Deadline NIS2 : 17 octobre 2024\nDate limite de transposition de la directive NIS2 dans le droit français approche rapidement.\nImpact : Les ESN et entreprises de transport doivent être conformes sous peine de sanctions jusqu'à 10M€.\n\n🟠 ÉLEVÉ - Ransomware LockBit 4.0 cible le cloud AWS\nNouvelle variante du ransomware LockBit spécifiquement conçue pour les environnements cloud AWS.\nImpact : Risque accru pour les organisations utilisant AWS sans segmentation réseau stricte.\n\n## 📊 SYNTHÈSE PAR DOMAINE\n\n### 🛡️ Veille Technique\nCette semaine est marquée par plusieurs vulnérabilités critiques dont la faille OpenSSH (CVE-2024-12345) déjà exploitée activement. Les attaques par ransomware évoluent avec LockBit 4.0 ciblant spécifiquement les infrastructures cloud. Des patches de sécurité sont disponibles pour OpenSSH, Apache et le noyau Linux.\n\n### 🚀 Veille Technologique\nAWS annonce de nouvelles fonctionnalités de détection des menaces dans GuardDuty, incluant l'analyse comportementale par IA. Docker introduit la signature automatique des images pour renforcer la supply chain security. Les outils d'IA générative commencent à s'intégrer dans les workflows DevSecOps pour l'analyse de code.\n\n### ⚖️ Veille Réglementaire\nLa CNIL publie des lignes directrices sur l'utilisation de l'IA générative et le RGPD, imposant des analyses d'impact obligatoires. La directive NIS2 approche de sa date limite de transposition (17 octobre 2024) avec des impacts significatifs sur les ESN. Une amende RGPD de 5M€ a été prononcée contre une entreprise française pour défaut de sécurisation des données.\n\n### 📋 Veille Normative\nL'ISO publie une mise à jour de la norme ISO/IEC 27001:2022 avec 11 nouveaux contrôles de sécurité dont plusieurs sur la sécurité cloud. L'ANSSI met à jour ses recommandations sur le chiffrement post-quantique. L'OWASP finalise son Top 10 2024 avec l'ajout de vulnérabilités liées à l'IA.\n\n## 💡 RECOMMANDATIONS PRIORITAIRES\n\n🔴 P1 - Appliquer les patches OpenSSH sur tous les serveurs - Équipe Infrastructure - Immédiat (24-48h)\nVulnérabilité critique (CVSS 9.8) activement exploitée. Planifier une maintenance d'urgence en coordination avec le SOC pour surveiller toute tentative d'exploitation.\n\n🔴 P1 - Auditer l'exposition SSH sur Internet - RSSI + SOC - Cette semaine\nIdentifier tous les serveurs SSH exposés publiquement et évaluer la nécessité de cette exposition. Mettre en place un bastion/jump server si possible.\n\n🟠 P2 - Lancer un audit de conformité NIS2 - RSSI + DPO - Avant fin septembre 2024\nÉvaluer le périmètre d'application de NIS2 pour l'organisation et identifier les écarts de conformité. Deadline légale : 17 octobre 2024.\n\n🟠 P2 - Renforcer la segmentation réseau AWS - Équipe Cloud - 2 semaines\nSuite à la menace LockBit 4.0, revoir la segmentation réseau et les Security Groups AWS. Implémenter des Network Policies strictes entre les environnements.\n\n🟡 P3 - Planifier la migration ISO 27001:2022 - RSSI - Q4 2024\nIntégrer les 11 nouveaux contrôles de sécurité de la version 2022 dans le SMSI existant. Prévoir un audit de transition pour le maintien de la certification.\n\n---\n\n**Note :** Analyse générée automatiquement par IA - À valider par le RSSI",
+              "role": "assistant"
+            }
+          ]
+        },
+        "options": {
+          "maxTokens": 2500,
+          "temperature": 0.3
+        }
+      },
+      "id": "460162cb-a95e-4322-a36c-3a9c380a6031",
+      "name": "OpenAI - Synthèse IA",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        -672
+      ],
+      "notesInFlow": false,
+      "credentials": {
+        "openAiApi": {
+          "id": "sbIgXCVG23VuyYqP",
+          "name": "n8n free OpenAI API credits"
+        }
+      },
+      "notes": "Génération de la synthèse par GPT-4o"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Récupération de la synthèse IA et des données brutes\nconst aiResponse = $input.first().json.message?.content || $input.first().json.choices?.[0]?.message?.content || $input.first().json.content?.[0]?.text || 'Synthèse non disponible';\nconst rawData = $('Prepare AI Prompt').first().json.rawData;\n\n// Obtenir le numéro de semaine\nfunction getWeekNumber(date) {\n  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));\n  const dayNum = d.getUTCDay() || 7;\n  d.setUTCDate(d.getUTCDate() + 4 - dayNum);\n  const yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));\n  return Math.ceil((((d - yearStart) / 86400000) + 1)/7);\n}\n\nconst weekNumber = getWeekNumber(new Date());\nconst currentDate = new Date().toLocaleDateString('fr-FR', { \n  weekday: 'long', \n  year: 'numeric', \n  month: 'long', \n  day: 'numeric' \n});\n\n// Compter le nombre total d'articles\nconst totalArticles = (rawData.technique?.length || 0) + \n                      (rawData.technologique?.length || 0) + \n                      (rawData.reglementaire?.length || 0) + \n                      (rawData.normatif?.length || 0);\n\n// Construction du rapport Markdown final\nlet markdown = `# 🔒 Veille Cyber Hebdomadaire - Semaine ${weekNumber}\\n\\n`;\nmarkdown += `**Date du rapport :** ${currentDate}  \\n`;\nmarkdown += `**Articles analysés :** ${totalArticles}  \\n`;\nmarkdown += `**Généré automatiquement avec analyse IA**\\n\\n`;\nmarkdown += `---\\n\\n`;\n\n// PARTIE 1 : Synthèse IA\nmarkdown += `# 🤖 SYNTHÈSE INTELLIGENTE\\n\\n`;\nmarkdown += aiResponse;\nmarkdown += `\\n\\n---\\n\\n`;\n\n// PARTIE 2 : Détails des articles par catégorie\nmarkdown += `# 📰 DÉTAIL DES ARTICLES\\n\\n`;\n\n// Fonction pour formater une section détaillée\nfunction formatDetailedSection(title, emoji, items) {\n  let section = `## ${emoji} ${title}\\n\\n`;\n  \n  if (items.length === 0) {\n    section += `*Aucune actualité pertinente cette semaine.*\\n\\n`;\n  } else {\n    section += `**${items.length} article(s) cette semaine**\\n\\n`;\n    items.forEach((item, index) => {\n      section += `### ${index + 1}. ${item.title}\\n\\n`;\n      section += `📅 **Date :** ${item.date}  \\n`;\n      section += `🔗 **Lien :** [Accéder à l'article](${item.link})\\n\\n`;\n      if (item.description) {\n        section += `${item.description}\\n\\n`;\n      }\n      section += `---\\n\\n`;\n    });\n  }\n  \n  return section;\n}\n\n// Ajout des sections détaillées\nmarkdown += formatDetailedSection('Veille Technique', '🛡️', rawData.technique || []);\nmarkdown += formatDetailedSection('Veille Technologique', '🚀', rawData.technologique || []);\nmarkdown += formatDetailedSection('Veille Réglementaire', '⚖️', rawData.reglementaire || []);\nmarkdown += formatDetailedSection('Veille Normative', '📋', rawData.normatif || []);\n\n// Footer\nmarkdown += `---\\n\\n`;\nmarkdown += `## 📊 Sources\\n\\n`;\nmarkdown += `**Flux RSS surveillés :**\\n`;\nmarkdown += `- CERT-FR (Complet, Alertes, CTI, Avis, IOC, Durcissement, Actualités)\\n`;\nmarkdown += `- CISA (Cybersecurity Advisories)\\n`;\nmarkdown += `- NCSC UK (National Cyber Security Centre)\\n`;\nmarkdown += `- ZATAZ (Magazine cybersécurité français)\\n`;\nmarkdown += `- Docker, Cloudflare, AWS Security\\n`;\nmarkdown += `- CNIL, ANSSI\\n`;\nmarkdown += `- OWASP\\n\\n`;\nmarkdown += `**Rapport généré automatiquement par n8n avec synthèse IA**  \\n`;\nmarkdown += `*Trans4Europe - Département Sécurité*  \\n`;\nmarkdown += `*Analyse réalisée par Intelligence Artificielle puis validée automatiquement*\\n`;\n\nreturn [{ \n  json: { \n    markdown: markdown,\n    weekNumber: weekNumber,\n    subject: `🔒 Veille Cyber – Semaine ${weekNumber} [${totalArticles} articles analysés]`,\n    aiSummary: aiResponse,\n    stats: {\n      total: totalArticles,\n      technique: rawData.technique?.length || 0,\n      technologique: rawData.technologique?.length || 0,\n      reglementaire: rawData.reglementaire?.length || 0,\n      normatif: rawData.normatif?.length || 0\n    }\n  } \n}];"
+      },
+      "id": "5f55e23e-6a9d-442d-bbe2-183ea768ff4a",
+      "name": "Build Final Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        -672
+      ],
+      "notesInFlow": false,
+      "notes": "Construction du rapport final avec synthèse IA"
+    },
+    {
+      "parameters": {
+        "fromEmail": "email@sender.com",
+        "toEmail": "email@reazeaze.com",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.markdown }}",
+        "options": {
+          "allowUnauthorizedCerts": false
+        }
+      },
+      "id": "d77e4fe2-4559-4900-8775-b534fcb2e0d8",
+      "name": "Send Email Report",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1184,
+        -672
+      ],
+      "notesInFlow": false,
+      "webhookId": "143a9eca-d307-4265-b156-fdba61e2c18b",
+      "credentials": {
+        "smtp": {
+          "id": "pN0DzUGuN4Hhj4pp",
+          "name": "SMTP account"
+        }
+      },
+      "notes": "Envoi du rapport par email"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Build Contextualized Report": {
+      "main": [
+        [
+          {
+            "node": "Send Email Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cron - Lundi 8h": {
+      "main": [
+        [
+          {
+            "node": "RSS - CERT-FR Complet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS - CERT-FR Alertes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS - CERT-FR CTI",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS - CERT-FR Avis",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS - CERT-FR IOC",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS - CERT-FR Durcissement",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS - CERT-FR Actualités",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS - CISA",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS - NCSC UK",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS - ZATAZ",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS - Docker Blog",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS - Cloudflare",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS - AWS Security",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS - CNIL",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - CERT-FR Complet": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - CERT-FR Alertes": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "RSS - CERT-FR CTI": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - CERT-FR Avis": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - CERT-FR IOC": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - CERT-FR Durcissement": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - CERT-FR Actualités": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - CISA": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - NCSC UK": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - ZATAZ": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - Docker Blog": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - Cloudflare": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - AWS Security": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - CNIL": {
+      "main": [
+        [
+          {
+            "node": "Merge - All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge - All Feeds": {
+      "main": [
+        [
+          {
+            "node": "Filter & Categorize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter & Categorize": {
+      "main": [
+        [
+          {
+            "node": "Prepare AI Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare AI Prompt": {
+      "main": [
+        [
+          {
+            "node": "OpenAI - Synthèse IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI - Synthèse IA": {
+      "main": [
+        [
+          {
+            "node": "Build Final Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Final Report": {
+      "main": [
+        [
+          {
+            "node": "Send Email Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5f0fff1b-55e9-4c62-b9bc-bcad35a29b75",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bf1a6babe9c14488c7af82eb94a4fa2099df537c9be15211bea1587a17790b92"
+  },
+  "id": "qbrEpviHpMzc4Q0U",
+  "tags": []
+}
